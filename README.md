@@ -23,7 +23,9 @@ Não foram utilizadas bibliotecas ou frameworks externos.
 
 ## Publicação
 
-Link do jogo: A PUBLICAR NO GITHUB PAGES
+O jogo está disponível no GitHub Pages:
+
+https://georgepinheiroramos.github.io/adivinhe-o-numero/
 
 
 ## Uso de inteligência artificial
