@@ -1,21 +1,125 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Um jogo simples de adivinhação feito com HTML, CSS e JavaScript.">
+    <meta name="description" content="Descubra o número secreto neste jogo de adivinhação.">
     <title>Adivinhe o Número</title>
     <link rel="stylesheet" href="css/estilo.css">
     <script src="js/jogo.js" defer></script>
 </head>
 <body>
-    <header>
-        <h1>Adivinhe o Número</h1>
+    <header class="cabecalho">
+        <a href="#" class="marca"> 
+            <span class="marca-icone">?</span>
+            <span>DESAFIO NUMÉRICO</span>
+        </a>
+        <span class="categoria">JOGO DE RACIOCÍNIO</span>
     </header>
 
-    <main>
-        <p>Projeto em desenvolvimento.</p>
-        <p>Nas próximas etapas, você poderá tentar descobrir o número secreto.</p>
+    <main class="container">
+        <section class="introducao">
+            <span class="etiqueta">SEU PRÓXIMO DESAFIO</span>
+            <h1>Adivinhe o <span>número!</span></h1>
+            <p>
+                Será que você consegue descobrir o número secreto?
+                Use as dicas e acerte antes que suas tentativas acabem.
+            </p>
+        </section>
+
+        <section class="cartao-jogo">
+            <div class="topo-cartao">
+                <span class="status">
+                    <span class="status-ponto"></span>
+                    Preparando partida
+                </span>
+                <span class="nivel">NÍVEL 01</span>
+            </div>
+
+            <div class="desafio">
+                <p class="texto-apoio">O NÚMERO SECRETO ESTÁ ENTRE</p>
+                <div class="intervalo">
+                    <span>01</span>
+                    <span class="separador">—</span>
+                    <span>100</span>
+                </div>
+                <p class="instrucao">Digite seu palpite e tente acertar!</p>
+            </div>
+
+            <form id="form-palpite">
+                <label for="numero">Seu palpite</label>
+                <div class="campo-palpite">
+                    <input
+                        type="number"
+                        id="numero"
+                        min="1"
+                        max="100"
+                        placeholder="Digite um número"
+                        disabled
+                    >
+                    <button type="submit" id="botao-enviar" disabled>
+                        Adivinhar
+                    </button>
+                </div>
+            </form>
+
+            <div class="mensagem" id="mensagem" role="status" aria-live="polite">
+                Sua aventura está prestes a começar!
+            </div>
+
+            <div class="estatisticas">
+                <div class="estatistica">
+                    <span class="numero-estatistica" id="tentativas">0/7</span>
+                    <span class="legenda">Tentativas</span>
+                </div>
+                <div class="estatistica">
+                    <span class="numero-estatistica" id="total-palpites">0</span>
+                    <span class="legenda">Palpites feitos</span>
+                </div>
+            </div>
+
+            <div class="historico">
+                <h2>Histórico de palpites</h2>
+                <p id="historico-palpites">Seus números aparecerão aqui.</p>
+            </div>
+
+            <button type="button" id="botao-reiniciar" class="botao-reiniciar" disabled>
+                ↻ Reiniciar partida
+            </button>
+
+            <p class="aviso">
+                Interface em desenvolvimento. Os controles serão ativados
+                nas próximas etapas.
+            </p>
+        </section>
+
+        <section class="como-jogar">
+            <h2>Como jogar?</h2>
+            <div class="regras">
+                <article class="regra">
+                    <span class="icone-regra">01</span>
+                    <h3>Escolha um número</h3>
+                    <p>Digite um número entre 1 e 100.</p>
+                </article>
+
+                <article class="regra">
+                    <span class="icone-regra">02</span>
+                    <h3>Receba uma dica</h3>
+                    <p>Descubra se o número secreto é maior ou menor.</p>
+                </article>
+
+                <article class="regra">
+                    <span class="icone-regra">03</span>
+                    <h3>Vença o desafio</h3>
+                    <p>Acerte o número em até 7 tentativas.</p>
+                </article>
+            </div>
+        </section>
     </main>
+
+    <footer class="rodape">
+        <p>ADIVINHE O NÚMERO · PROJETO ACADÊMICO</p>
+    </footer>
 </body>
 </html>

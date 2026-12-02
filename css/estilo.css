@@ -1,11 +1,344 @@
-/* Estilos iniciais do projeto.
-   A identidade visual do jogo será desenvolvida na próxima etapa. */
 
 * {
     box-sizing: border-box;
 }
 
+:root {
+    --fundo: #101827;
+    --cartao: #1b2739;
+    --texto: #f4f6fa;
+    --texto-secundario: #9eabc0;
+    --destaque: #f5b942;
+    --borda: #344258;
+}
+
 body {
     margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
     font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+.cabecalho {
+    min-height: 75px;
+    padding: 15px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--borda);
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--texto);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.marca-icone {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    background: var(--destaque);
+    color: var(--fundo);
+    border-radius: 10px;
+    font-size: 22px;
+}
+
+.categoria,
+.etiqueta {
+    color: var(--destaque);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.container {
+    width: min(900px, 90%);
+    margin: 55px auto;
+}
+
+.introducao {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.introducao h1 {
+    margin: 10px 0;
+    font-size: clamp(32px, 6vw, 48px);
+    line-height: 1.2;
+}
+
+.introducao h1 span {
+    color: var(--destaque);
+}
+
+.introducao p {
+    max-width: 550px;
+    margin: 12px auto;
+    color: var(--texto-secundario);
+}
+
+.cartao-jogo {
+    max-width: 620px;
+    margin: auto;
+    padding: 30px;
+    background: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+}
+
+.topo-cartao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #a9bbd0;
+    font-size: 12px;
+}
+
+.status-ponto {
+    width: 8px;
+    height: 8px;
+    background: var(--destaque);
+    border-radius: 50%;
+}
+
+.nivel {
+    padding: 5px 10px;
+    border: 1px solid var(--borda);
+    border-radius: 20px;
+    color: var(--texto-secundario);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.desafio {
+    margin: 30px 0;
+    text-align: center;
+}
+
+.texto-apoio {
+    color: var(--texto-secundario);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.intervalo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    font-size: 48px;
+    font-weight: bold;
+}
+
+.intervalo span:first-child,
+.intervalo span:last-child {
+    color: var(--destaque);
+}
+
+.separador {
+    color: var(--texto-secundario);
+    font-size: 30px;
+}
+
+.instrucao {
+    color: var(--texto-secundario);
+}
+
+#form-palpite label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.campo-palpite {
+    display: flex;
+    gap: 10px;
+}
+
+.campo-palpite input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--borda);
+    border-radius: 9px;
+    background: #111c2c;
+    color: var(--texto);
+    font-size: 15px;
+}
+
+.campo-palpite button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 9px;
+    background: var(--destaque);
+    color: #182235;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:disabled,
+input:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.mensagem {
+    margin: 20px 0;
+    padding: 12px;
+    border: 1px solid var(--borda);
+    border-radius: 9px;
+    color: #c2cede;
+    text-align: center;
+    font-size: 13px;
+}
+
+.estatisticas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.estatistica {
+    padding: 18px;
+    background: #111c2c;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.numero-estatistica {
+    display: block;
+    color: var(--destaque);
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.legenda {
+    color: var(--texto-secundario);
+    font-size: 12px;
+}
+
+.historico {
+    margin-top: 25px;
+}
+
+.historico h2 {
+    font-size: 15px;
+}
+
+.historico p {
+    color: var(--texto-secundario);
+    font-size: 13px;
+}
+
+.botao-reiniciar {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    border: 1px solid var(--borda);
+    border-radius: 9px;
+    background: transparent;
+    color: var(--texto);
+    font-weight: bold;
+}
+
+.aviso {
+    color: var(--texto-secundario);
+    font-size: 11px;
+    text-align: center;
+}
+
+.como-jogar {
+    margin-top: 55px;
+}
+
+.como-jogar h2 {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.regras {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.regra {
+    padding: 18px;
+    background: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+}
+
+.icone-regra {
+    color: var(--destaque);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.regra h3 {
+    font-size: 14px;
+}
+
+.regra p {
+    color: var(--texto-secundario);
+    font-size: 12px;
+}
+
+.rodape {
+    padding: 25px;
+    border-top: 1px solid var(--borda);
+    color: var(--texto-secundario);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .cabecalho {
+        padding: 12px 5%;
+    }
+
+    .categoria {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .container {
+        margin: 35px auto;
+    }
+
+    .cartao-jogo {
+        padding: 20px;
+    }
+
+    .campo-palpite {
+        flex-direction: column;
+    }
+
+    .campo-palpite button {
+        padding: 14px;
+    }
+
+    .regras {
+        grid-template-columns: 1fr;
+    }
 }
