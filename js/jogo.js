@@ -5,6 +5,7 @@
 const formulario = document.querySelector("#form-palpite");
 const campoNumero = document.querySelector("#numero");
 const botaoEnviar = document.querySelector("#botao-enviar");
+const botaoReiniciar = document.querySelector("#botao-reiniciar");
 const mensagem = document.querySelector("#mensagem");
 
 const contadorTentativas = document.querySelector("#tentativas");
@@ -20,9 +21,15 @@ const estadoJogo = {
     jogoFinalizado: false
 };
 
-// Sorteia um número entre 1 e 100
-function sortearNumero() {
-    return Math.floor(Math.random() * 100) + 1;
+// Sorteia um número diferente do anterior
+function sortearNumero(numeroAnterior = null) {
+    let numero;
+
+    do {
+        numero = Math.floor(Math.random() * 100) + 1;
+    } while (numero === numeroAnterior);
+
+    return numero;
 }
 
 // Atualiza os contadores e o histórico
@@ -73,7 +80,7 @@ function finalizarJogo(texto) {
     botaoEnviar.disabled = true;
 }
 
-// Verifica o palpite do jogador
+// Verifica o palpite
 function verificarPalpite(evento) {
     evento.preventDefault();
 
@@ -88,14 +95,11 @@ function verificarPalpite(evento) {
         return;
     }
 
-    // Registra uma tentativa válida
     estadoJogo.tentativas++;
     estadoJogo.palpites.push(palpite);
 
-    // Atualiza os números exibidos na tela
     atualizarPainel();
 
-    // Verifica se o jogador acertou
     if (palpite === estadoJogo.numeroSecreto) {
         finalizarJogo(
             "Parabéns! Você acertou o número secreto: " +
@@ -104,7 +108,6 @@ function verificarPalpite(evento) {
         return;
     }
 
-    // Verifica se acabaram as tentativas
     if (estadoJogo.tentativas >= estadoJogo.limiteTentativas) {
         finalizarJogo(
             "Fim de jogo! O número secreto era " +
@@ -113,7 +116,6 @@ function verificarPalpite(evento) {
         return;
     }
 
-    // Apresenta uma dica
     if (palpite < estadoJogo.numeroSecreto) {
         exibirMensagem("Tente um número MAIOR!");
     } else {
@@ -124,12 +126,33 @@ function verificarPalpite(evento) {
     campoNumero.focus();
 }
 
-// Inicializa os contadores
+// Reinicia a partida sem atualizar a página
+function reiniciarJogo() {
+    estadoJogo.numeroSecreto =
+        sortearNumero(estadoJogo.numeroSecreto);
+
+    estadoJogo.tentativas = 0;
+    estadoJogo.palpites = [];
+    estadoJogo.jogoFinalizado = false;
+
+    campoNumero.value = "";
+    campoNumero.disabled = false;
+    botaoEnviar.disabled = false;
+
+    atualizarPainel();
+
+    exibirMensagem("Nova partida iniciada! Boa sorte!");
+
+    campoNumero.focus();
+}
+
+// Inicialização
 atualizarPainel();
 
-// Ativa os controles
 campoNumero.disabled = false;
 botaoEnviar.disabled = false;
+botaoReiniciar.disabled = false;
 
-// Registra o evento do formulário
+// Eventos
 formulario.addEventListener("submit", verificarPalpite);
+botaoReiniciar.addEventListener("click", reiniciarJogo);
