@@ -1,20 +1,40 @@
+
 # Adivinhe o Número
 
-Jogo de adivinhação desenvolvido com HTML, CSS e JavaScript puro.
+Jogo desenvolvido como trabalho prático da avaliação C3, utilizando HTML, CSS e JavaScript puro.
 
-## Como executar
+## Como jogar
 
-1. Baixe ou clone este repositório.
-2. Abra o arquivo `index.html` em um navegador.
+1. O computador sorteia um número secreto entre 1 e 100.
+2. O jogador tem até 7 tentativas para acertar.
+3. Após cada palpite, o jogo informa se o número secreto é maior ou menor.
+4. Números repetidos não são contabilizados como novas tentativas.
+5. O jogador vence quando acerta o número secreto.
+6. Caso utilize as 7 tentativas sem acertar, a partida termina.
+7. O botão "Reiniciar partida" permite começar novamente sem atualizar a página.
 
-## Estado atual
+## Tecnologias utilizadas
 
-Este primeiro registro contém apenas a estrutura inicial do projeto. A interface e as regras do jogo serão adicionadas nas próximas etapas.
+- HTML5
+- CSS3
+- JavaScript puro (Vanilla JavaScript)
+
+Não foram utilizadas bibliotecas ou frameworks externos.
 
 ## Publicação
 
-O link do GitHub Pages será incluído quando a publicação estiver configurada.
+Link do jogo: A PUBLICAR NO GITHUB PAGES
+
 
 ## Uso de inteligência artificial
 
-Foi utilizado o ChatGPT como apoio no planejamento da estrutura inicial e na organização das etapas. As funcionalidades serão desenvolvidas e revisadas ao longo do trabalho, com atenção à compreensão do código utilizado.
+Durante o desenvolvimento do projeto, foi utilizado o ChatGPT como ferramenta de apoio para esclarecimento de dúvidas, orientação na organização dos arquivos e identificação de possíveis melhorias no código.
+
+O auxílio foi utilizado principalmente nas seguintes etapas:
+
+- **HTML:** orientação sobre a estrutura da página e organização dos elementos da interface.
+- **CSS:** sugestões de estilização, organização visual e adaptação da página para diferentes tamanhos de tela.
+- **JavaScript:** apoio na implementação e revisão das funcionalidades, como sorteio do número secreto, validação dos palpites, controle das tentativas, histórico, condições de vitória e derrota e reinício da partida.
+- **Testes e correções:** auxílio na identificação de problemas e verificação do funcionamento das funcionalidades.
+
+A organização do projeto, execução dos comandos Git, registro dos commits, testes no navegador e validação das etapas foram realizados pelo estudante, com acompanhamento e utilização das orientações recebidas. A ferramenta foi utilizada como apoio durante o desenvolvimento, cabendo ao estudante acompanhar, testar e compreender as funcionalidades implementadas.
