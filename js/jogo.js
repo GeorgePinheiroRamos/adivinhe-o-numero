@@ -94,7 +94,13 @@ function verificarPalpite(evento) {
         campoNumero.focus();
         return;
     }
-
+// Impede que o jogador repita um palpite
+    if (estadoJogo.palpites.includes(palpite)) {
+    exibirMensagem("Você já tentou esse número! Escolha outro.");
+    campoNumero.value = "";
+    campoNumero.focus();
+    return;
+    }
     estadoJogo.tentativas++;
     estadoJogo.palpites.push(palpite);
 
